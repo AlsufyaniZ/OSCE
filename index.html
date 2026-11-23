@@ -86,6 +86,16 @@ mark{background:color-mix(in srgb,var(--pearl) 35%,transparent);color:inherit;bo
 .chip.src{background:transparent;border:1px solid var(--line)}
 .chip.src.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
 .srcb{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:1px 7px;border-radius:999px;white-space:nowrap}
+.yctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.yctl .chips{margin:0}
+.yday{font:700 15px Inter;margin:22px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.ycard{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:0 14px}
+.ycard>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ycard>summary::-webkit-details-marker,.yqa>summary::-webkit-details-marker{display:none}
+.yno{font:700 11.5px Inter;color:var(--muted)}.yty{font:600 11px Inter;background:var(--chip);padding:2px 8px;border-radius:999px}
+.ystem{margin:0 0 10px;padding:8px 10px;border-left:3px solid var(--pearl);background:var(--bg);border-radius:6px;font-style:italic}
+.yqa{border-top:1px solid var(--line);padding:2px 0}.yqa>summary{cursor:pointer;list-style:none;padding:9px 0;font-weight:600}
+.yqa>summary .qn{display:inline-block;min-width:30px;color:var(--mgmt);font:700 12px Inter}
+.yqa[open]>summary{color:var(--mgmt)}.yqa ul{margin:0 0 10px;padding-left:22px}.yqa li{margin:2px 0}
 .swrap{max-width:1180px;margin:0 auto;padding:18px 20px 60px}
 .sintro{font:500 14px 'Noto Kufi Arabic',Inter,sans-serif;color:var(--muted);direction:rtl;text-align:right;margin:0 0 14px}
 .sintro span{font-family:Inter;direction:ltr;display:inline-block;margin-right:8px;color:var(--ink)}
@@ -197,7 +207,7 @@ a.btn{text-decoration:none;display:inline-block}
 <header id="hdr">
   <div class="top">
     <h1>OSCE 2026 – Rapid Review<small>مراجعة سريعة: الأمراض + قائمة المهارات</small></h1>
-    <div class="tabs"><a href="#diseases" class="tab" data-t="diseases">Diseases</a><a href="#study" class="tab" data-t="study">Study</a><a href="#skills" class="tab" data-t="skills">Skills</a></div>
+    <div class="tabs"><a href="#diseases" class="tab" data-t="diseases">Diseases</a><a href="#study" class="tab" data-t="study">Study</a><a href="#skills" class="tab" data-t="skills">Skills</a><a href="#y25" class="tab" data-t="y25">OSCE 2025</a></div>
     <div class="grow"></div>
     <div class="srow"><input type="search" id="q" placeholder="Search disease, drug, sign…"><button class="btn fbtn" id="ftoggle" aria-expanded="false">Filters</button></div>
     <div class="acts"><button class="btn" id="exp">Expand all</button><button class="btn" id="col">Collapse all</button><span class="progress" id="prog"></span></div>
@@ -213,6 +223,7 @@ a.btn{text-decoration:none;display:inline-block}
   <main id="list"></main>
 </div>
 <div class="swrap" id="study" hidden></div>
+<div class="swrap" id="y25" hidden></div>
 <div class="swrap" id="sview" hidden>
   <p class="sintro">قائمة تأكد فقط: علّم على كل مهارة بعد ما تراجعها. <span id="sprog"></span></p>
   <div id="slist"></div>
@@ -239,8 +250,10 @@ a.btn{text-decoration:none;display:inline-block}
 <script src="data/skills.js"></script>
 <script src="data/links.js"></script>
 <script src="data/as.js"></script>
+<script src="data/y25.js"></script>
 <script src="app.js"></script>
 <script src="study.js"></script>
+<script src="y25view.js"></script>
 <style>.card{scroll-margin-top:200px}</style>
 </body>
 </html>
