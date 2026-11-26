@@ -96,6 +96,18 @@ mark{background:color-mix(in srgb,var(--pearl) 35%,transparent);color:inherit;bo
 .yqa{border-top:1px solid var(--line);padding:2px 0}.yqa>summary{cursor:pointer;list-style:none;padding:9px 0;font-weight:600}
 .yqa>summary .qn{display:inline-block;min-width:30px;color:var(--mgmt);font:700 12px Inter}
 .yqa[open]>summary{color:var(--mgmt)}.yqa ul{margin:0 0 10px;padding-left:22px}.yqa li{margin:2px 0}
+details.sec.rv{display:block}details.sec.rv>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px}
+details.sec.rv>summary::-webkit-details-marker{display:none}details.sec.rv>summary h3{margin:0}
+details.sec.rv>summary h3::before{content:"▸ ";display:inline-block;transition:transform .15s}details.sec.rv[open]>summary h3::before{content:"▾ "}
+.tap{font-size:11px;color:var(--muted);white-space:nowrap}details[open]>summary .tap{display:none}
+details.sec.rv:not([open]){opacity:.92}details.sec.rv[open]>summary{margin-bottom:6px}
+.qgrid{display:flex;flex-direction:column;gap:8px}.qgrid>.sec{margin:0}.sec.pf h3,.sec.epq h3{color:var(--pearl)}
+.cardacts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.cardacts .hint{font-size:12.5px;color:var(--muted);margin-right:auto}
+.btn.sm{padding:4px 10px;font-size:12px}
+.cqbox{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.cqbox>b{display:block;margin-bottom:6px}
+details.cq{border-top:1px dashed var(--line);padding:6px 0}details.cq>summary{cursor:pointer;font-weight:500}
+details.cq>p{margin:6px 0 2px 26px;padding:6px 10px;border-left:3px solid var(--accent);background:var(--bg);border-radius:6px}
+.qn{display:inline-block;min-width:24px;font-size:11px;font-weight:700;color:var(--accent)}
 .swrap{max-width:1180px;margin:0 auto;padding:18px 20px 60px}
 .sintro{font:500 14px 'Noto Kufi Arabic',Inter,sans-serif;color:var(--muted);direction:rtl;text-align:right;margin:0 0 14px}
 .sintro span{font-family:Inter;direction:ltr;display:inline-block;margin-right:8px;color:var(--ink)}
@@ -250,6 +262,7 @@ a.btn{text-decoration:none;display:inline-block}
 <script src="data/skills.js"></script>
 <script src="data/links.js"></script>
 <script src="data/as.js"></script>
+<script src="data/cq.js"></script>
 <script src="data/y25.js"></script>
 <script src="app.js"></script>
 <script src="study.js"></script>

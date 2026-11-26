@@ -27,7 +27,10 @@ $("#src").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;src=b.datas
 function hl(t){if(!q)return t;const re=new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi");
   return t.split(/(<[^>]+>)/).map(p=>p.startsWith("<")?p:p.replace(re,"<mark>$1</mark>")).join("")}
 const list=a=>"<ul>"+a.map(x=>"<li>"+hl(x)+"</li>").join("")+"</ul>";
-const sec=(c,t,a)=>`<div class="sec ${c}"><h3>${t}</h3>${list(a)}</div>`;
+const hit=a=>!!q&&JSON.stringify(a).toLowerCase().includes(q.toLowerCase());
+const sec=(c,t,a)=>`<details class="sec rv ${c}"${hit(a)?" open":""}><summary><h3>${t}</h3><span class="tap">tap to reveal</span></summary>${list(a)}</details>`;
+const cqHTML=id=>{const C=(window.CQ||{})[id];if(!C||!C.length)return"";
+  return `<div class="cqbox"><b>✔ Checklist questions <span class="lc">${C.length}</span></b>${C.map(([qq,aa],i)=>`<details class="cq rv"${hit([qq,aa])?" open":""}><summary><span class="qn">Q${i+1}</span> ${hl(qq)}</summary><p>${hl(aa)}</p></details>`).join("")}</div>`};
 
 function render(){
   const ql=q.toLowerCase();
@@ -40,16 +43,18 @@ function render(){
       <span class="name">${hl(d.name)}</span><span class="sys">${d.sys}</span><span class="caret">▸</span></summary>
     <div class="body">
       <div class="tpbox"><b>Typical presentation</b><p>${hl(d.tp)}</p></div>
-      <div class="pearl"><b>Exam focus:</b> ${hl(d.pearl)} <span class="srcb">${d.src}</span></div>
-      <div class="grid">
-        ${sec("sx","Important points to ask",d.sx)}
-        ${sec("si","Important points to see",d.si)}
-        ${sec("ddx","Differential diagnosis",d.ddx)}
-        ${sec("inv","Investigations",d.inv)}
-        ${sec("mgmt","Management",d.mgmt)}
-        ${sec("comp","Complications",d.comp)}
+      <div class="cardacts"><span class="hint">Answer aloud first, then reveal.</span><button class="btn sm" data-rv="1">Reveal all</button><button class="btn sm" data-rv="0">Hide all</button></div>
+      <div class="qgrid">
+        ${sec("pf","What is the exam focus?",[d.pearl+' <span class="srcb">'+d.src+'</span>'])}
+        ${sec("sx","What will you ask in the history?",d.sx)}
+        ${sec("si","What will you look for on examination?",d.si)}
+        ${sec("ddx","What is your differential diagnosis?",d.ddx)}
+        ${sec("inv","Which investigations will you order?",d.inv)}
+        ${sec("mgmt","How will you manage?",d.mgmt)}
+        ${sec("comp","What complications do you anticipate?",d.comp)}
+        ${sec("epq","★ Examiner pearls",d.ep)}
       </div>
-      <div class="epbox"><b>★ Exam pearl</b>${list(d.ep)}</div>
+      ${cqHTML(d.id)}
       ${linksHTML(d.id)}
       <div class="mark"><label><input type="checkbox" data-id="${d.id}" ${done[d.id]?"checked":""}> Reviewed</label></div>
     </div>
@@ -64,6 +69,8 @@ $("#list").addEventListener("change",e=>{const id=e.target.dataset.id;if(!id)ret
 $("#nav").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();
   const el=document.getElementById(a.dataset.go);el.open=true;el.scrollIntoView({behavior:"smooth",block:"start"})});
 $("#q").addEventListener("input",e=>{q=e.target.value.trim();render()});
+$("#list").addEventListener("click",e=>{const b=e.target.closest("[data-rv]");if(!b)return;
+  b.closest(".card").querySelectorAll(".rv").forEach(x=>x.open=b.dataset.rv==="1")});
 $("#exp").onclick=()=>document.querySelectorAll(".card").forEach(c=>c.open=true);
 $("#col").onclick=()=>document.querySelectorAll(".card").forEach(c=>c.open=false);
 
