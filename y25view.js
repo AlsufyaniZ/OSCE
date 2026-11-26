@@ -4,7 +4,7 @@ const root=$("#y25");if(!root)return;
 let day="All",q="";
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const fmt=a=>"<ul>"+a.split("\n").map(l=>"<li>"+esc(l.replace(/^•\s*/,"")).replace(/★/g,"<b>★</b>")+"</li>").join("")+"</ul>";
-root.innerHTML=`<p class="sintro">محطات اختبار الهيئة OSCE 2025 مع إجابات بأسلوب Oral exam. حاول تجاوب بصوت عالي، ثم افتح الإجابة. <span id="ycount"></span></p>
+root.innerHTML=`<p class="sintro" style="direction:ltr;text-align:left">Saudi Board OSCE 2025 stations with oral-exam answers. Answer aloud first, then open each answer. <span id="ycount"></span></p>
 <div class="yctl"><input type="search" id="yq" placeholder="Search station, drug, finding…"><div class="chips" id="ydays"></div>
 <button class="btn" id="yopen">Show all answers</button><button class="btn" id="yclose">Hide all answers</button></div><div id="ylist"></div>`;
 const days=["All",...new Set(Y.map(s=>s.d))];
