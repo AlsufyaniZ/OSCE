@@ -18,7 +18,7 @@ function render(){
   let cur=null,h="";
   L.forEach(s=>{const k2=s.y+"-"+s.d;if(k2!==cur){cur=k2;h+=`<h2 class="yday">OSCE ${s.y} · Day ${s.d}</h2>`}
     h+=`<details class="ycard" id="p-${s.y}-${s.d}-${s.n}"><summary><span class="yno">${s.y} D${s.d}·S${s.n}</span><span class="yty">${esc(s.ty)}</span><b>${esc(s.t)}</b></summary>
-    ${s.stem?`<p class="ystem">${esc(s.stem)}</p>`:""}`+s.qa.map((x,i)=>`<details class="yqa"><summary><span class="qn">Q${i+1}</span>${esc(x[0])}</summary>${fmt(x[1])}</details>`).join("")+`</details>`});
+    ${s.stem?`<p class="ystem">${esc(s.stem)}</p>`:""}`+s.qa.map((x,i)=>(x[2]?`<div class="yimgs">${x[2].map(u=>`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="Image for question ${i+1}" loading="lazy"></a>`).join("")}</div>`:"")+`<details class="yqa"><summary><span class="qn">Q${i+1}</span>${esc(x[0])}</summary>${fmt(x[1])}</details>`).join("")+`</details>`});
   $("#plist").innerHTML=h||"<p class='sintro'>No match.</p>";
 }
 $("#pdays").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;if(b.dataset.y){yr=b.dataset.y;day="All"}else day=b.dataset.d;chips();render()};
