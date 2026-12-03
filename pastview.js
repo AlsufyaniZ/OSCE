@@ -17,14 +17,14 @@ function render(){
   $("#pcount").textContent=`${L.length}/${Y.length} stations`;
   let cur=null,h="";
   L.forEach(s=>{const k2=s.y+"-"+s.d;if(k2!==cur){cur=k2;h+=`<h2 class="yday">OSCE ${s.y} · Day ${s.d}</h2>`}
-    h+=`<details class="ycard" id="p-${s.y}-${s.d}-${s.n}"><summary><span class="yno">${s.y} D${s.d}·S${s.n}</span><span class="yty">${esc(s.ty)}</span><b>${esc(s.t)}</b></summary>
+    h+=`<details class="ycard" id="p-${s.y}-${s.d}-${s.n}"><summary><b>Station ${s.n}</b><span class="yty">${esc(s.ty)}</span><span class="yno">${s.y} · Day ${s.d}</span></summary><details class="ytopic"><summary>Reveal station topic</summary><p>${esc(s.t)}</p></details>
     ${s.stem?`<p class="ystem">${esc(s.stem)}</p>`:""}`+s.qa.map((x,i)=>{const d=`<details class="yqa"><summary><span class="qn">Q${i+1}</span>${esc(x[0])}</summary>${fmt(x[1])}</details>`;return x[2]?`<section class="yblk"><div class="yblk-h">Question ${i+1}${x[2].length>1?` · ${x[2].length} images`:""}</div><div class="yimgs">${x[2].map((u,j)=>`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="Question ${i+1} image${x[2].length>1?" "+(j+1):""}" loading="lazy"></a>`).join("")}</div><p class="yzoom">Tap an image to enlarge</p>${d}</section>`:d}).join("")+`</details>`});
   $("#plist").innerHTML=h||"<p class='sintro'>No match.</p>";
 }
 $("#pdays").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;if(b.dataset.y){yr=b.dataset.y;day="All"}else day=b.dataset.d;chips();render()};
 $("#pq").oninput=e=>{q=e.target.value.trim();render()};
 $("#popen").onclick=()=>document.querySelectorAll("#plist details").forEach(d=>d.open=true);
-$("#pclose").onclick=()=>document.querySelectorAll("#plist .yqa").forEach(d=>d.open=false);
+$("#pclose").onclick=()=>document.querySelectorAll("#plist .yqa,#plist .ytopic").forEach(d=>d.open=false);
 render();
 })();
 
