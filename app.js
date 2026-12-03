@@ -90,7 +90,7 @@ $("#slist").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)retur
 // ---------- tabs ----------
 function route(){
   const h=location.hash.slice(1);
-  const view=h==="skills"?"skills":h==="study"?"study":h==="y25"?"y25":h==="past"?"past":"diseases";
+  const view=h==="skills"?"skills":h==="study"?"study":h==="y25"||h==="past"?"past":"diseases";
   if(view==="diseases"&&h&&h!=="diseases"){const el=document.getElementById(h);if(el&&el.tagName==="DETAILS"){el.open=true;setTimeout(()=>el.scrollIntoView({block:"start"}),0)}}
   $("#dview").hidden=view!=="diseases";$("#sview").hidden=view!=="skills";$("#study").hidden=view!=="study";$("#y25").hidden=view!=="y25";$("#past").hidden=view!=="past";
   [".srow",".acts","#fpanel"].forEach(s=>$(s).style.display=view==="diseases"?"":"none");

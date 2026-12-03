@@ -4,7 +4,7 @@ const root=$("#past");if(!root)return;
 let yr="All",day="All",q="";
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const fmt=a=>"<ul>"+a.split("\n").map(l=>"<li>"+esc(l.replace(/^•\s*/,"")).replace(/★/g,"<b>★</b>")+"</li>").join("")+"</ul>";
-root.innerHTML=`<p class="sintro" style="direction:ltr;text-align:left">Previous Saudi Board OSCE stations (2019–2024, from the recall file) with oral-exam answers. Answer aloud first, then open each answer. <span id="pcount"></span></p>
+root.innerHTML=`<p class="sintro" style="direction:ltr;text-align:left">Previous Saudi Board OSCE stations (2019–2025) with oral-exam answers. Answer aloud first, then open each answer. <span id="pcount"></span></p>
 <div class="yctl"><input type="search" id="pq" placeholder="Search station, drug, finding…"><div class="chips" id="pdays"></div>
 <button class="btn" id="popen">Show all answers</button><button class="btn" id="pclose">Hide all answers</button></div><div id="plist"></div>`;
 const yrs=["All",...new Set(Y.map(s=>s.y))];
