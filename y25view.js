@@ -16,7 +16,7 @@ function render(){
   let cur=null,h="";
   L.forEach(s=>{if(s.d!==cur){cur=s.d;h+=`<h2 class="yday">Day ${s.d}</h2>`}
     h+=`<details class="ycard" id="y25-${s.d}-${s.n}"><summary><span class="yno">D${s.d}·S${s.n}</span><span class="yty">${esc(s.ty)}</span><b>${esc(s.t)}</b></summary>
-    <p class="ystem">${esc(s.stem)}</p>`+s.qa.map((x,i)=>`<details class="yqa"><summary><span class="qn">Q${i+1}</span>${esc(x[0])}</summary>${fmt(x[1])}</details>`).join("")+`</details>`});
+    <p class="ystem">${esc(s.stem)}</p>`+s.qa.map((x,i)=>{const d=`<details class="yqa"><summary><span class="qn">Q${i+1}</span>${esc(x[0])}</summary>${fmt(x[1])}</details>`;return x[2]?`<section class="yblk"><div class="yblk-h">Question ${i+1}${x[2].length>1?` · ${x[2].length} images`:""}</div><div class="yimgs">${x[2].map((u,j)=>`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="Question ${i+1} image${x[2].length>1?" "+(j+1):""}" loading="lazy"></a>`).join("")}</div><p class="yzoom">Tap an image to enlarge</p>${d}</section>`:d}).join("")+`</details>`});
   $("#ylist").innerHTML=h||"<p class='sintro'>No match.</p>";
 }
 $("#ydays").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;day=b.dataset.d;document.querySelectorAll("#ydays .chip").forEach(c=>c.classList.toggle("on",c===b));render()};
